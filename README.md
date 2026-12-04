@@ -8,8 +8,8 @@ A transactional web-to-print platform for a print house with six divisions: labe
 
 | Role | Email | Password |
 | --- | --- | --- |
-| Customer | `customer@test.dh` | _set on deploy_ |
-| Admin | `admin@test.dh` | _set on deploy_ |
+| Customer | `customer@test.dh` | `Customer@2026` |
+| Admin | `admin@test.dh` | `Admin@2026` |
 
 Stripe test card `4242 4242 4242 4242`, any future expiry, any CVC. Sample CSV for race bibs: [`public/sample-race-numbers.csv`](public/sample-race-numbers.csv) (also linked on the checkout page).
 
