@@ -2,14 +2,14 @@
 
 A transactional web-to-print platform for a print house with six divisions: labels & stickers, race & event numbers, MTB boards, stamps, trophies and laser-cut work. Customers configure, design (or upload), proof and order online. Staff run every job from quote to completion in one console, with print-ready files generated on the server the moment a proof is approved.
 
-> **Live URL:** _add after deploy_ · **Walkthrough video:** _optional_
+> **Live URL:** https://digital-heroes-w2p-three.vercel.app
 
 ## Test credentials
 
 | Role | Email | Password |
 | --- | --- | --- |
-| Customer | `customer@test.dh` | `Customer@2026` |
-| Admin | `admin@test.dh` | `Admin@2026` |
+| Customer | `customer@test.dh` | sent with the submission email |
+| Admin | `admin@test.dh` | sent with the submission email |
 
 Stripe test card `4242 4242 4242 4242`, any future expiry, any CVC. Sample CSV for race bibs: [`public/sample-race-numbers.csv`](public/sample-race-numbers.csv) (also linked on the checkout page).
 
