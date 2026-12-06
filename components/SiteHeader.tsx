@@ -1,21 +1,16 @@
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/server";
+import { getSession } from "@/lib/auth/session";
 import { logout } from "@/app/login/actions";
+import SubmitButton from "@/components/SubmitButton";
 
 /** Shared header. Server component: reads the session so it can show Sign in / Dashboard / Sign out. */
 export default async function SiteHeader() {
   let signedIn = false;
   let isAdmin = false;
   if (process.env.NEXT_PUBLIC_SUPABASE_URL) {
-    const supabase = await createClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
+    const { user, role } = await getSession(); // shared with the page: one auth check per request
     signedIn = !!user;
-    if (user) {
-      const { data: p } = await supabase.from("profiles").select("role").eq("id", user.id).single();
-      isAdmin = p?.role === "admin";
-    }
+    isAdmin = role === "admin";
   }
   return (
     <header className="mx-auto flex max-w-6xl items-center justify-between px-4 py-5 sm:px-6">
@@ -39,7 +34,7 @@ export default async function SiteHeader() {
               </Link>
             )}
             <form action={logout}>
-              <button className="rounded-full border border-line px-4 py-2 font-semibold hover:border-ink">Sign out</button>
+              <SubmitButton className="rounded-full border border-line px-4 py-2 font-semibold hover:border-ink">Sign out</SubmitButton>
             </form>
           </>
         ) : (

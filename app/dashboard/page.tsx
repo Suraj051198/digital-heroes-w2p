@@ -10,6 +10,7 @@ import { STATUS_LABELS, type OrderStatus } from "@/lib/orders/pipeline";
 import { formatPaise } from "@/lib/utils/money";
 import { updateProfile } from "./actions";
 import { reorder, resumePayment } from "./orders/[id]/actions";
+import SubmitButton from "@/components/SubmitButton";
 
 export const metadata = { title: "My account · Digital Heroes" };
 
@@ -149,12 +150,12 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
                       )}
                       {o.payment_status === "paid" && (o.status === "production" || o.status === "completed") && (
                         <form action={reorder.bind(null, o.id)}>
-                          <button className="rounded-full bg-ink px-3 py-1.5 font-semibold text-paper">Reorder</button>
+                          <SubmitButton pendingText="Opening checkout…" className="rounded-full bg-ink px-3 py-1.5 font-semibold text-paper">Reorder</SubmitButton>
                         </form>
                       )}
                       {o.status === "quote" && o.payment_status === "unpaid" && (
                         <form action={resumePayment.bind(null, o.id)}>
-                          <button className="rounded-full bg-accent px-3 py-1.5 font-semibold text-accent-ink">Complete payment</button>
+                          <SubmitButton pendingText="Opening checkout…" className="rounded-full bg-accent px-3 py-1.5 font-semibold text-accent-ink">Complete payment</SubmitButton>
                         </form>
                       )}
                       {o.latest && (
@@ -209,9 +210,9 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
                         </Link>
                         {approved && (
                           <form action={reorder.bind(null, approved.orderId)}>
-                            <button className="rounded-full bg-ink px-3 py-1.5 font-semibold text-paper" title={`Approved on ${approved.orderNumber}`}>
+                            <SubmitButton pendingText="Opening checkout…" className="rounded-full bg-ink px-3 py-1.5 font-semibold text-paper" title={`Approved on ${approved.orderNumber}`}>
                               Reorder approved
-                            </button>
+                            </SubmitButton>
                           </form>
                         )}
                       </div>
@@ -251,7 +252,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
                   Phone
                   <input name="phone" type="tel" defaultValue={profile?.phone ?? ""} maxLength={20} className={field} autoComplete="tel" />
                 </label>
-                <button className="w-full rounded-full border border-ink py-2 text-sm font-semibold">Save profile</button>
+                <SubmitButton pendingText="Saving…" className="w-full rounded-full border border-ink py-2 text-sm font-semibold">Save profile</SubmitButton>
               </form>
             </section>
             <section className="rounded-2xl bg-ink p-5 text-paper">

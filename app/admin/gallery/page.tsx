@@ -1,6 +1,7 @@
 import Notice from "@/components/Notice";
 import { requireAdmin } from "@/lib/auth/roles";
 import { deletePhoto, uploadPhoto } from "./actions";
+import SubmitButton from "@/components/SubmitButton";
 
 /** Manage the public work gallery, one folder per product family. */
 export default async function AdminGallery({ searchParams }: { searchParams: Promise<{ msg?: string; error?: string }> }) {
@@ -37,7 +38,7 @@ export default async function AdminGallery({ searchParams }: { searchParams: Pro
           Photo (JPG, PNG or WebP, max 5 MB)
           <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required className="mt-1 block text-sm" />
         </label>
-        <button className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-paper">Upload</button>
+        <SubmitButton className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-paper">Upload</SubmitButton>
       </form>
       <div className="mt-8 space-y-8">
         {folders.map((f) => (
@@ -51,7 +52,7 @@ export default async function AdminGallery({ searchParams }: { searchParams: Pro
                   {/* eslint-disable-next-line @next/next/no-img-element -- public storage image */}
                   <img src={p.url} alt="" className="aspect-square w-full object-cover" />
                   <form action={deletePhoto.bind(null, p.path)} className="p-2 text-right">
-                    <button className="text-xs font-semibold text-red-600 hover:underline">Remove</button>
+                    <SubmitButton className="text-xs font-semibold text-red-600 hover:underline">Remove</SubmitButton>
                   </form>
                 </li>
               ))}

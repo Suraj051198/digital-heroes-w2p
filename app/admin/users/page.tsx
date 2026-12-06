@@ -2,6 +2,7 @@ import Notice from "@/components/Notice";
 import { requireAdmin } from "@/lib/auth/roles";
 import { formatPaise } from "@/lib/utils/money";
 import { setRole } from "./actions";
+import SubmitButton from "@/components/SubmitButton";
 
 /** User management: everyone with an account, their role and what they've ordered. */
 export default async function Users({ searchParams }: { searchParams: Promise<{ q?: string; msg?: string; error?: string }> }) {
@@ -31,7 +32,7 @@ export default async function Users({ searchParams }: { searchParams: Promise<{ 
         <h1 className="font-display text-4xl">Users</h1>
         <form className="flex gap-2" role="search">
           <input name="q" defaultValue={q} placeholder="Name, email or company" aria-label="Search users" className="w-64 rounded-lg border border-line bg-white px-3 py-2 text-sm" />
-          <button className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-paper">Search</button>
+          <SubmitButton className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-paper">Search</SubmitButton>
         </form>
       </div>
       <Notice msg={msg} error={error} />
@@ -71,7 +72,7 @@ export default async function Users({ searchParams }: { searchParams: Promise<{ 
                       </span>
                       {!isMe && (
                         <form action={setRole.bind(null, p.id, p.role === "admin" ? "customer" : "admin")}>
-                          <button className="text-xs font-semibold text-accent hover:underline">{p.role === "admin" ? "Make customer" : "Make staff"}</button>
+                          <SubmitButton className="text-xs font-semibold text-accent hover:underline">{p.role === "admin" ? "Make customer" : "Make staff"}</SubmitButton>
                         </form>
                       )}
                       {isMe && <span className="text-xs text-steel">(you)</span>}

@@ -12,6 +12,7 @@ import { STAFF_MOVES, STATUS_LABELS, type OrderStatus } from "@/lib/orders/pipel
 import { signedUrl } from "@/lib/storage/signed";
 import { formatPaise } from "@/lib/utils/money";
 import { advance, createFirstProof, regenerateFiles, setArchived } from "./actions";
+import SubmitButton from "@/components/SubmitButton";
 
 // generating print files for big CSV jobs can take a while
 export const maxDuration = 300;
@@ -124,15 +125,15 @@ export default async function AdminOrder({
           <div className="mt-4 flex flex-wrap items-end gap-2 border-t border-line pt-4">
             {needsFirstProof ? (
               <form action={createFirstProof.bind(null, id)}>
-                <button className="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-accent-ink">Send proof v1 to customer</button>
+                <SubmitButton pendingText="Rendering proof…" className="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-accent-ink">Send proof v1 to customer</SubmitButton>
               </form>
             ) : (
               moves.map(([from, to]) => (
                 <form key={to} action={advance.bind(null, id, to)} className="flex flex-wrap items-center gap-2">
                   <input name="note" maxLength={500} placeholder="Note to customer (optional)" className="w-64 rounded-lg border border-line px-3 py-2 text-sm" />
-                  <button className={`rounded-full px-4 py-2 text-sm font-semibold ${to === "completed" || to === "proof" ? "bg-accent text-accent-ink" : "border border-ink"}`}>
+                  <SubmitButton pendingText="Updating job…" className={`rounded-full px-4 py-2 text-sm font-semibold ${to === "completed" || to === "proof" ? "bg-accent text-accent-ink" : "border border-ink"}`}>
                     {MOVE_LABEL[`${from}>${to}`] ?? `Move to ${STATUS_LABELS[to]}`}
-                  </button>
+                  </SubmitButton>
                 </form>
               ))
             )}
@@ -148,7 +149,7 @@ export default async function AdminOrder({
               <h2 className="font-display text-2xl">Production files</h2>
               {unlocked && (
                 <form action={regenerateFiles.bind(null, id)}>
-                  <button className="rounded-full border border-ink px-4 py-2 text-sm font-semibold">{files?.length ? "Regenerate" : "Generate files"}</button>
+                  <SubmitButton pendingText="Rendering print files…" className="rounded-full border border-ink px-4 py-2 text-sm font-semibold">{files?.length ? "Regenerate" : "Generate files"}</SubmitButton>
                 </form>
               )}
             </div>
@@ -246,9 +247,9 @@ export default async function AdminOrder({
 
           {(status === "completed" || order.archived) && (
             <form action={setArchived.bind(null, id, !order.archived)}>
-              <button className="w-full rounded-full border border-line bg-white py-2.5 text-sm font-semibold hover:border-ink">
+              <SubmitButton pendingText="Saving…" className="w-full rounded-full border border-line bg-white py-2.5 text-sm font-semibold hover:border-ink">
                 {order.archived ? "Restore from archive" : "Move to archive"}
-              </button>
+              </SubmitButton>
             </form>
           )}
         </aside>

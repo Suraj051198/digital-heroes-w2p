@@ -10,6 +10,7 @@ import { paymentsConfigured } from "@/lib/stripe";
 import { formatPaise } from "@/lib/utils/money";
 import { createCheckout, removeCsv } from "./actions";
 import CsvAttach from "./CsvAttach";
+import SubmitButton from "@/components/SubmitButton";
 
 export const metadata = { title: "Checkout · Digital Heroes" };
 
@@ -135,7 +136,7 @@ export default async function CheckoutPage({
                   </div>
                 )}
                 <form action={removeCsv.bind(null, id)} className="mt-3">
-                  <button className="text-sm font-semibold text-red-600 hover:underline">Remove CSV</button>
+                  <SubmitButton className="text-sm font-semibold text-red-600 hover:underline">Remove CSV</SubmitButton>
                 </form>
               </div>
             ) : (
@@ -153,9 +154,9 @@ export default async function CheckoutPage({
           </p>
         )}
         <form action={createCheckout.bind(null, id)} className="mt-6">
-          <button disabled={!q || !paymentsConfigured()} className="w-full rounded-full bg-accent py-3 font-semibold text-accent-ink disabled:opacity-50">
+          <SubmitButton pendingText="Opening secure checkout…" disabled={!q || !paymentsConfigured()} className="w-full rounded-full bg-accent py-3 font-semibold text-accent-ink disabled:opacity-50">
             Pay {q ? formatPaise(q.totalPaise) : ""} securely with Stripe →
-          </button>
+          </SubmitButton>
           <p className="mt-2 text-center text-xs text-steel">
             Test mode: use card 4242 4242 4242 4242, any future date, any CVC.
           </p>

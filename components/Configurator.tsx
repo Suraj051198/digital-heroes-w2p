@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { startDesign } from "@/app/products/actions";
 import { PricingError, quote, type QuantityTier } from "@/lib/pricing/engine";
 import { formatPaise } from "@/lib/utils/money";
+import SubmitButton from "@/components/SubmitButton";
 
 export interface ConfigProduct {
   id: string;
@@ -164,12 +165,12 @@ export default function Configurator({ product, groups, tiers, vatRatePct }: Pro
         <form action={startDesign} className="mt-6">
           <input type="hidden" name="config" value={config} />
           <input type="hidden" name="returnTo" value={pathname} />
-          <button
+          <SubmitButton pendingText="Opening designer…"
             disabled={!result.q}
             className="w-full rounded-full bg-accent py-3 font-semibold text-accent-ink disabled:opacity-50"
           >
             Customize design →
-          </button>
+          </SubmitButton>
         </form>
       </aside>
     </div>

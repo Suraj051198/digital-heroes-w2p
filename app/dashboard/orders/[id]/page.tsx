@@ -12,6 +12,7 @@ import type { OrderStatus } from "@/lib/orders/pipeline";
 import { signedUrl } from "@/lib/storage/signed";
 import { formatPaise } from "@/lib/utils/money";
 import { approveProof, reorder, requestChanges, resumePayment, submitRevision } from "./actions";
+import SubmitButton from "@/components/SubmitButton";
 
 // approving a proof renders the print files (CSV jobs can take a while)
 export const maxDuration = 300;
@@ -91,12 +92,12 @@ export default async function OrderPage({
             )}
             {canReorder && (
               <form action={reorder.bind(null, id)}>
-                <button className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-paper">Reorder in one click</button>
+                <SubmitButton pendingText="Opening checkout…" className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-paper">Reorder in one click</SubmitButton>
               </form>
             )}
             {status === "quote" && order.payment_status === "unpaid" && (
               <form action={resumePayment.bind(null, id)}>
-                <button className="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-accent-ink">Complete payment</button>
+                <SubmitButton pendingText="Opening checkout…" className="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-accent-ink">Complete payment</SubmitButton>
               </form>
             )}
           </div>
@@ -132,7 +133,7 @@ export default async function OrderPage({
                         I&apos;ve checked spelling, layout and colours. Print exactly this.
                       </label>
                       <input name="note" maxLength={500} placeholder="Note (optional)" className="w-full rounded-lg border border-line bg-white px-3 py-2 text-sm" />
-                      <button className="w-full rounded-full bg-accent py-2.5 font-semibold text-accent-ink">Approve v{latest.version}</button>
+                      <SubmitButton pendingText="Approving · preparing print files…" className="w-full rounded-full bg-accent py-2.5 font-semibold text-accent-ink">Approve v{latest.version}</SubmitButton>
                     </form>
                     <form action={requestChanges.bind(null, id, latest.id)} className="space-y-3 rounded-xl border border-line p-4">
                       <h3 className="font-semibold">Need changes?</h3>
@@ -144,7 +145,7 @@ export default async function OrderPage({
                         placeholder="e.g. Make the logo bigger and change the date to 14 March"
                         className="w-full rounded-lg border border-line bg-white px-3 py-2 text-sm"
                       />
-                      <button className="w-full rounded-full border border-ink py-2.5 font-semibold">Request changes</button>
+                      <SubmitButton pendingText="Sending…" className="w-full rounded-full border border-ink py-2.5 font-semibold">Request changes</SubmitButton>
                     </form>
                   </div>
                 )}
@@ -160,9 +161,9 @@ export default async function OrderPage({
                         </Link>
                       )}
                       <form action={submitRevision.bind(null, id)}>
-                        <button className="rounded-full border border-ink px-4 py-2 text-sm font-semibold">
+                        <SubmitButton pendingText="Creating proof…" className="rounded-full border border-ink px-4 py-2 text-sm font-semibold">
                           Submit saved design as v{latest.version + 1}
-                        </button>
+                        </SubmitButton>
                       </form>
                     </div>
                   </div>

@@ -2,6 +2,7 @@ import Notice from "@/components/Notice";
 import { requireAdmin } from "@/lib/auth/roles";
 import { formatPaise } from "@/lib/utils/money";
 import { addDivision, duplicateProduct, updatePrintArea, updateProduct } from "./actions";
+import SubmitButton from "@/components/SubmitButton";
 
 interface Product {
   id: string;
@@ -127,7 +128,7 @@ export default async function Products({ searchParams }: { searchParams: Promise
                           <label className="flex items-center gap-2">
                             <input type="checkbox" name="supports_csv" defaultChecked={p.supports_csv} /> Accepts CSV (variable data)
                           </label>
-                          <button className="ml-auto rounded-full bg-ink px-4 py-2 text-sm font-semibold text-paper">Save product</button>
+                          <SubmitButton className="ml-auto rounded-full bg-ink px-4 py-2 text-sm font-semibold text-paper">Save product</SubmitButton>
                         </div>
                         <p className="col-span-2 text-xs text-steel sm:col-span-4">
                           Options: {p.option_groups.map((g) => `${g.label} (${g.option_values.map((v) => v.label).join(", ")})`).join(" · ") || "none"}
@@ -149,7 +150,7 @@ export default async function Products({ searchParams }: { searchParams: Promise
                                 </label>
                               ))}
                             </div>
-                            <button className="mt-2 text-xs font-semibold text-accent">Save print area</button>
+                            <SubmitButton className="mt-2 text-xs font-semibold text-accent">Save print area</SubmitButton>
                           </form>
                         ))}
                         <form action={duplicateProduct.bind(null, p.id)} className="rounded-xl border border-dashed border-line p-3">
@@ -163,7 +164,7 @@ export default async function Products({ searchParams }: { searchParams: Promise
                           </select>
                           <input name="name" placeholder="New product name" required className={field} />
                           <input name="slug" placeholder="new-product-slug" required pattern="[a-z0-9]+(-[a-z0-9]+)*" className={field} />
-                          <button className="mt-2 text-xs font-semibold text-accent">Duplicate (created inactive)</button>
+                          <SubmitButton className="mt-2 text-xs font-semibold text-accent">Duplicate (created inactive)</SubmitButton>
                         </form>
                       </div>
                     </div>
@@ -181,7 +182,7 @@ export default async function Products({ searchParams }: { searchParams: Promise
         <input name="name" placeholder="Name, e.g. Signage" required className={field} />
         <input name="slug" placeholder="signage" required pattern="[a-z0-9]+(-[a-z0-9]+)*" className={field} />
         <input name="tagline" placeholder="One-line tagline" className={field} />
-        <button className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-paper">Add</button>
+        <SubmitButton className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-paper">Add</SubmitButton>
       </form>
     </main>
   );
